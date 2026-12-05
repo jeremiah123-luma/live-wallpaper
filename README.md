@@ -4,7 +4,7 @@
 
 Live Wallpaper turns short pixel-art videos into a moving Mac desktop. A small Swift app plays the clips behind your icons and switches to the next one every 15 minutes. A shell pipeline takes a link to an Instagram reel and turns it into a clean 4K loop. It downloads the video, finds black frames and the jump where the clip restarts, fixes both, upscales the pixel art with Real-ESRGAN, and adds it to the rotation.
 
-Nine of the ten clips in my rotation are by **[Lukyan Art](https://www.instagram.com/lukyan_illustrations/)**. The odd one out, a knight above a storm sea, is a reel by **[Lost Kingdom](https://www.instagram.com/lostkingdom.mov/)** that the pipeline turns into pixel art. Anyone can get the same ten: `clips.txt` lists the reels, and `tools/get-clips.sh` downloads and builds all of them. The video files aren't uploaded here because they are the artists' work (and the 4K files are too big for GitHub), so each copy comes straight from the original posts. Go follow them.
+Eleven of the twelve clips in my rotation are by **[Lukyan Art](https://www.instagram.com/lukyan_illustrations/)**. The odd one out, a knight above a storm sea, is a reel by **[Lost Kingdom](https://www.instagram.com/lostkingdom.mov/)** that the pipeline turns into pixel art. Anyone can get the same twelve: `clips.txt` lists the reels, and `tools/get-clips.sh` downloads and builds all of them. The video files aren't uploaded here because they are the artists' work (and the 4K files are too big for GitHub), so each copy comes straight from the original posts. Go follow them.
 
 ## What it looks like
 
@@ -58,7 +58,7 @@ brew install ffmpeg yt-dlp
 git clone https://github.com/jeremiah123-luma/live-wallpaper.git ~/Wallpapers
 cd ~/Wallpapers
 tools/setup.sh                  # downloads Real-ESRGAN, builds the player, starts it at login
-tools/get-clips.sh              # gets my ten clips (10 minutes to an hour each, mostly upscaling)
+tools/get-clips.sh              # gets my twelve clips (10 minutes to an hour each, mostly upscaling)
 ```
 
 To add your own reel instead, or on top of mine:
