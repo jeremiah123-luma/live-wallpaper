@@ -39,6 +39,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 </dict></plist>
 PLIST
 codesign --force --deep --sign - "$APP"
+"$APP/Contents/MacOS/Live Wallpaper" --selftest | tail -1 | grep -q "ALL PASSED" || { echo "self-test failed:"; "$APP/Contents/MacOS/Live Wallpaper" --selftest | grep -v PASS; exit 1; }
 rm -rf "$TMP"
 # Fixed names, so https://github.com/<repo>/releases/latest/download/LiveWallpaper.dmg always gets the newest one.
 cd "$OUT" && rm -f LiveWallpaper.zip LiveWallpaper.dmg

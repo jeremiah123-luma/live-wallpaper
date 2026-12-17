@@ -21,6 +21,14 @@ Free · macOS 13 or later · Apple Silicon and Intel
    You only do this once. After that it opens like any other app.
 6. **That's it.** A small picture icon appears at the top right of your screen, in the menu bar. The wallpapers download by themselves in the background (about 730 MB, a few minutes on most Wi-Fi), and the first one starts playing as soon as it arrives. Click **Open at Login** in the welcome message if you want it every time you turn on your Mac.
 
+**If something looks wrong:**
+
+- *I can't find the icon.* Open Live Wallpaper again from Applications. Its menu drops down from wherever the icon is. On a crowded menu bar the icon can sit behind the notch; quit another menu bar app to make room.
+- *Nothing is playing yet.* The first wallpaper has to download first. Click the icon to see how far along it is. If the Wi-Fi drops or the Mac sleeps, it picks up again by itself within a few minutes.
+- *The wallpaper is holding still.* It rests in Low Power Mode, while the screen is locked, and when full-screen apps cover the desktop.
+- *One of my own videos doesn't show.* A video the Mac can't play is skipped and marked "can't be played" in the **Wallpapers** menu. `.mp4` and `.mov` files in H.264 or HEVC work.
+- *There's a newer version.* The menu shows **Update Available** when there is one. Download it and drag it over the old app; your wallpapers stay.
+
 **Uninstall:** click the menu bar icon → **Quit Live Wallpaper**, drag the app from Applications to the Trash, and delete the folder `~/Library/Application Support/Live Wallpaper` (in Finder: Go → Go to Folder…, paste that path).
 
 <details>
