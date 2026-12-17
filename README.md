@@ -1,19 +1,69 @@
 # Live Wallpaper
 
-**Runs every day on my Mac.** It plays my rotation of ten pixel-art clips behind the desktop icons.
+**Animated pixel-art wallpapers for your Mac, by [Lukyan Art](https://www.instagram.com/lukyan_illustrations/).** Eleven 4K scenes, from Gethsemane to the Three Wise Men, play behind your desktop icons and change every 15 minutes.
 
-Live Wallpaper turns short pixel-art videos into a moving Mac desktop. A small Swift app plays the clips behind your icons and switches to the next one every 15 minutes. A shell pipeline takes a link to an Instagram reel and turns it into a clean 4K loop. It downloads the video, finds black frames and the jump where the clip restarts, fixes both, upscales the pixel art with Real-ESRGAN, and adds it to the rotation.
+### ⬇️ [Download Live Wallpaper for Mac](https://github.com/jeremiah123-luma/live-wallpaper/releases/latest/download/LiveWallpaper.dmg)
 
-Eleven of the twelve clips in my rotation are by **[Lukyan Art](https://www.instagram.com/lukyan_illustrations/)**. The odd one out, a knight above a storm sea, is a reel by **[Lost Kingdom](https://www.instagram.com/lostkingdom.mov/)** that the pipeline turns into pixel art. Anyone can get the same twelve: `clips.txt` lists the reels, and `tools/get-clips.sh` downloads and builds all of them. The video files aren't uploaded here because they are the artists' work (and the 4K files are too big for GitHub), so each copy comes straight from the original posts. Go follow them.
+Free · macOS 13 or later · Apple Silicon and Intel
 
-## What it looks like
+## Install (about a minute)
 
-Six seconds from two of the clips, shrunk down. On the desktop they play at 4K and loop.
+1. **Click the download link above.** `LiveWallpaper.dmg` lands in your Downloads folder.
+2. **Double-click `LiveWallpaper.dmg`.** A window opens with the Live Wallpaper app and an Applications folder.
+3. **Drag Live Wallpaper onto the Applications folder.** Then close that window. (You can drag the disk image to the Trash.)
+4. **Open Live Wallpaper** from your Applications folder or Launchpad.
+5. **The first time, macOS will stop it** with a message like *"Live Wallpaper" Not Opened* or *Apple could not verify "Live Wallpaper" is free of malware*. That's because the app isn't registered with Apple (it costs $99 a year), not because anything is wrong. Click **Done** (not Move to Trash), then:
+   - Open **System Settings** (the gear in your Dock, or Apple menu  → System Settings).
+   - Click **Privacy & Security** in the sidebar.
+   - Scroll down to the **Security** section. You'll see *"Live Wallpaper" was blocked to protect your Mac*. Click **Open Anyway**.
+   - Enter your Mac password or use Touch ID, then click **Open Anyway** once more.
+
+   You only do this once. After that it opens like any other app.
+6. **That's it.** A small picture icon appears at the top right of your screen, in the menu bar. The wallpapers download by themselves in the background (about 730 MB, a few minutes on most Wi-Fi), and the first one starts playing as soon as it arrives. Click **Open at Login** in the welcome message if you want it every time you turn on your Mac.
+
+**Uninstall:** click the menu bar icon → **Quit Live Wallpaper**, drag the app from Applications to the Trash, and delete the folder `~/Library/Application Support/Live Wallpaper` (in Finder: Go → Go to Folder…, paste that path).
+
+<details>
+<summary>Other ways to install (Homebrew, Terminal)</summary>
+
+With Homebrew:
+
+```bash
+brew trust jeremiah123-luma/tap
+brew install --cask jeremiah123-luma/tap/live-wallpaper
+```
+
+Or in Terminal, which skips the Open Anyway step because the download doesn't come through a browser:
+
+```bash
+curl -fsSL https://github.com/jeremiah123-luma/live-wallpaper/releases/latest/download/LiveWallpaper.zip -o /tmp/LiveWallpaper.zip && ditto -xk /tmp/LiveWallpaper.zip /Applications && open "/Applications/Live Wallpaper.app"
+```
+
+</details>
+
+## Using it
+
+Everything is in the menu bar icon:
+
+- **Next Wallpaper** and **Pause**
+- **Wallpapers**: pick the one you want now
+- **Change Every**: 5 minutes, 15 minutes, 30 minutes, an hour, a day, or never
+- **Open at Login**
+- **Add Your Own Videos…** opens the folder; any `.mp4` or `.mov` you drop there joins the rotation
+- **Art by Lukyan Art** and **Open This Wallpaper's Original Post**
+
+It's easy on your Mac: it pauses when the screen is off or locked, when full-screen apps cover the desktop, and in Low Power Mode, and it never keeps the display awake.
+
+## The art
+
+Every wallpaper is by **[Lukyan Art](https://www.instagram.com/lukyan_illustrations/)** and is shared here with the artist's permission. Go follow them, and please ask the artist before reusing the art anywhere else.
 
 | Polycarp in the arena | Constantinople from the icon room |
 |---|---|
 | ![Polycarp standing in the arena](preview/polycarp.gif) | ![An icon corner with a window onto Constantinople](preview/constantinople.gif) |
 | [Original reel](https://www.instagram.com/reel/De9e--4BQkz/) by Lukyan Art | [Original reel](https://www.instagram.com/reel/DfpOHlOhFw5/) by Lukyan Art |
+
+The eleven: Gethsemane, The Ascension, Polycarp in the Arena, Mount Athos, The Icon Room, The Empty Tomb, Christ in the Desert, Crossing the Red Sea, Didgori, The Lost Lamb, and The Three Wise Men.
 
 ## Why I built this
 
@@ -26,7 +76,7 @@ I kept saving pixel-art reels on Instagram, scenes like Gethsemane, an icon room
 3. **Fix.** If a clip fails, the checker keeps its longest stretch without black frames. It then fades the last second into the first second, so the final frame is the frame just before the loop point and the clip restarts without a jump.
 4. **Upscale.** `tools/upscale.sh` splits the clip into frames and runs Real-ESRGAN's `realesr-animevideov3` model on each one: 4x for 720p sources, 2x for 1080p. It then encodes the result as 4K HEVC.
 5. **Fit the screen (only for portrait reels).** A reel is tall and a Mac screen is wide. `--crop=W:H:X:Y` cuts a landscape window out of it. `--extend` keeps the whole reel in the middle and runs `tools/extend_sides.py`, which builds new sides out of patches of the reel's own sky and ground, lined up on the art's pixel grid and never copied from the figure. `--pixel` runs `tools/pixelate.sh` on ordinary footage: it shrinks it to a coarse grid and limits it to one 40-colour palette for the whole clip.
-6. **Play.** `src/main.swift` (AppKit + AVFoundation) puts a borderless window at desktop level on every screen and loops the clip with `AVPlayerLooper`. It moves to the next clip every 15 minutes. A 🖼 menu in the menu bar has Next wallpaper, Pause / Resume, and Quit.
+6. **Play.** `src/main.swift` (AppKit + AVFoundation) puts a borderless window at desktop level on every screen and loops the clip with `AVPlayerLooper`. As an app it downloads the finished clips listed in `catalog.json` from this repo's releases and checks each one's size and SHA-256 before it plays.
 
 ### Problems I ran into
 
@@ -44,38 +94,38 @@ I kept saving pixel-art reels on Instagram, scenes like Gethsemane, an icon room
 - **ffmpeg** for frames, trimming, the loop blend, and HEVC encoding (VideoToolbox)
 - **yt-dlp** for downloading
 - **[Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)** (ncnn-vulkan build) for upscaling
-- **launchd** to start the player at login
+- **launchd** / **SMAppService** to start the player at login
 
 I built it with help from Claude Code.
 
-## Run it
+## Build it yourself, or make your own clips
 
-Needs macOS (Apple Silicon or Intel), the Xcode command line tools, Homebrew for ffmpeg and yt-dlp, and Python 3 (setup installs NumPy and OpenCV). The player reads clips from `~/Wallpapers/clips-hd`, so clone the repo there.
+You don't need any of this to use the app. It's for building from source or turning your own reels into wallpapers.
 
 ```bash
 xcode-select --install          # if swiftc is missing
-brew install ffmpeg yt-dlp
 git clone https://github.com/jeremiah123-luma/live-wallpaper.git ~/Wallpapers
 cd ~/Wallpapers
-tools/setup.sh                  # downloads Real-ESRGAN, builds the player, starts it at login
-tools/get-clips.sh              # gets my twelve clips (10 minutes to an hour each, mostly upscaling)
+tools/build-app.sh              # makes dist/Live Wallpaper.app
 ```
 
-To add your own reel instead, or on top of mine:
+The clip pipeline needs Homebrew (`brew install ffmpeg yt-dlp`) and Python 3, and expects the repo at `~/Wallpapers`. `tools/setup.sh` downloads Real-ESRGAN, builds a bare player that reads `~/Wallpapers/clips-hd`, and starts it at login; `tools/get-clips.sh` rebuilds the eleven clips from the links in `clips.txt` (10 minutes to an hour each, mostly upscaling). To turn a reel of your own into a wallpaper:
 
 ```bash
 tools/add-reel.sh "https://www.instagram.com/reel/..." my-clip
 ```
 
-`add-reel.sh` numbers clips in the order you add them, and they play in that order. To check a clip without changing anything, run `python3 tools/check_clip.py clips-hd/1-my-clip.mp4`. To test rotation without waiting 15 minutes, run `LW_ROTATE=6 ./LiveWallpaper` (after stopping the login agent).
+To check a clip without changing anything, run `python3 tools/check_clip.py clips-hd/1-my-clip.mp4`. To test rotation quickly, run the bare player with `LW_ROTATE=60`.
 
 ## Folder layout
 
 | Path | What's there | In git |
 |---|---|---|
-| `src/main.swift` | the player | yes |
-| `clips.txt` | links to the ten reels in my rotation, with each one's options | yes |
-| `tools/` | setup, get-clips, add-reel, upscale, the clip checker, extend_sides, and pixelate | yes |
+| `src/main.swift` | the player (the app and the bare build) | yes |
+| `catalog.json` | the clips the app downloads, with sizes and checksums | yes |
+| `clips.txt` | links to the eleven original reels, with each one's options | yes |
+| `tools/` | build-app, setup, get-clips, add-reel, upscale, the clip checker, extend_sides, and pixelate | yes |
+| `assets/` | the app icon | yes |
 | `preview/` | the two short previews shown above | yes |
 | `clips-src/` | downloaded (and fixed) clips | no |
 | `clips-hd/` | the 4K clips the player plays | no |
@@ -84,4 +134,4 @@ tools/add-reel.sh "https://www.instagram.com/reel/..." my-clip
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Real-ESRGAN is BSD-3-Clause and is downloaded, not included.
+The code is MIT, see [LICENSE](LICENSE). The art is by Lukyan Art, shared with the artist's permission, and is not covered by the MIT license. Real-ESRGAN is BSD-3-Clause and is downloaded, not included.

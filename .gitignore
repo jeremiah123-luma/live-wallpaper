@@ -13,3 +13,6 @@ LiveWallpaper
 upscale.log
 .DS_Store
 __pycache__/
+
+# Built by tools/build-app.sh
+dist/

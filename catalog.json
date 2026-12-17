@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "artist": "Lukyan Art",
+  "artist_url": "https://www.instagram.com/lukyan_illustrations/",
+  "clips": [
+    {
+      "id": "1-gethsemane",
+      "title": "Gethsemane",
+      "file": "1-gethsemane.mp4",
+      "url": "https://github.com/jeremiah123-luma/live-wallpaper/releases/download/clips-1/1-gethsemane.mp4",
+      "bytes": 30984076,
+      "sha256": "5e5be261bf3a540bbaf629f13723c791722cc8ad8782006824a5eafce681885b",
+      "post": "https://www.instagram.com/reel/DeSXnqOoeEW/"
+    },
+    {
+      "id": "2-ascension",
+      "title": "The Ascension",
+      "file": "2-ascension.mp4",
+      "url": "https://github.com/jeremiah123-luma/live-wallpaper/releases/download/clips-1/2-ascension.mp4",
+      "bytes": 124165948,
+      "sha256": "ce02dc3a8d2048a9bebd755989fb53a1f1f2cd569cec584b418618be860529fb",
+      "post": "https://www.instagram.com/reel/DesSsJVoVpU/"
+    },
+    {
+      "id": "3-arena",
+      "title": "Polycarp in the Arena",
+      "file": "3-arena.mp4",
+      "url": "https://github.com/jeremiah123-luma/live-wallpaper/releases/download/clips-1/3-arena.mp4",
+      "bytes": 96546450,
+      "sha256": "519ac192ea9b1eb190c073fd4270cf93df16fd1de8663212deb7b6e30cf5e4cc",
+      "post": "https://www.instagram.com/reel/De9e--4BQkz/"
+    },
+    {
+      "id": "4-athos",
+      "title": "Mount Athos",
+      "file": "4-athos.mp4",
+      "url": "https://github.com/jeremiah123-luma/live-wallpaper/releases/download/clips-1/4-athos.mp4",
+      "bytes": 37538918,
+      "sha256": "80aca356fe897c6252a791eab58d47d3b1d2299a9f2ac7b0d423839008141e1d",
+      "post": "https://www.instagram.com/reel/DfIGJGpIL5K/"
+    },
+    {
+      "id": "5-icon-room",
+      "title": "The Icon Room",
+      "file": "5-icon-room.mp4",
+      "url": "https://github.com/jeremiah123-luma/live-wallpaper/releases/download/clips-1/5-icon-room.mp4",
+      "bytes": 69880457,
+      "sha256": "65c1fef68b457de325a014900ac46984c255dea62155d96e6a18a8cac0f9a2bc",
+      "post": "https://www.instagram.com/reel/DfpOHlOhFw5/"
+    },
+    {
+      "id": "6-empty-tomb",
+      "title": "The Empty Tomb",
+      "file": "6-empty-tomb.mp4",
+      "url": "https://github.com/jeremiah123-luma/live-wallpaper/releases/download/clips-1/6-empty-tomb.mp4",
+      "bytes": 30791135,
+      "sha256": "f95faf4b9fb5966070f7ae3e0a2fd8a6ab95f9809e05a7066fc41d826306be3e",
+      "post": "https://www.instagram.com/reel/Df3N02Fz2_t/"
+    },
+    {
+      "id": "7-desert",
+      "title": "Christ in the Desert",
+      "file": "7-desert.mp4",
+      "url": "https://github.com/jeremiah123-luma/live-wallpaper/releases/download/clips-1/7-desert.mp4",
+      "bytes": 100452789,
+      "sha256": "5aee354d6983ba70b36d2cb04dc95b0650d5622021a9306009b00cc085754325",
+      "post": "https://www.instagram.com/reel/Df8PpAhTfa3/"
+    },
+    {
+      "id": "9-exodus",
+      "title": "Crossing the Red Sea",
+      "file": "9-exodus.mp4",
+      "url": "https://github.com/jeremiah123-luma/live-wallpaper/releases/download/clips-1/9-exodus.mp4",
+      "bytes": 47127332,
+      "sha256": "28f18b767e292773b359a80b88ce6872880501b6fe1633893e6c07e1c5dfdc73",
+      "post": "https://www.instagram.com/reel/DgI4dKuz4mv/"
+    },
+    {
+      "id": "10-didgori",
+      "title": "Didgori",
+      "file": "10-didgori.mp4",
+      "url": "https://github.com/jeremiah123-luma/live-wallpaper/releases/download/clips-1/10-didgori.mp4",
+      "bytes": 61089587,
+      "sha256": "78478c3c551918dfc61a4fec830250491d4f4a06952edeb41bfca8ecf2c335a5",
+      "post": "https://www.instagram.com/reel/DgLqX4lodGV/"
+    },
+    {
+      "id": "11-lost-lamb",
+      "title": "The Lost Lamb",
+      "file": "11-lost-lamb.mp4",
+      "url": "https://github.com/jeremiah123-luma/live-wallpaper/releases/download/clips-1/11-lost-lamb.mp4",
+      "bytes": 40116648,
+      "sha256": "2b942bd96479e4c2fed7464daeb50973ab3516788a11c24ae7791150a54b7612",
+      "post": "https://www.instagram.com/reel/DgjIi29IFMx/"
+    },
+    {
+      "id": "12-wisemen",
+      "title": "The Three Wise Men",
+      "file": "12-wisemen.mp4",
+      "url": "https://github.com/jeremiah123-luma/live-wallpaper/releases/download/clips-1/12-wisemen.mp4",
+      "bytes": 95331596,
+      "sha256": "a5bbf1a5d9cede14db510a02441b101b813f3ea792919085730a00d7627065a9",
+      "post": "https://www.instagram.com/reel/DgbVPQFIt1Y/"
+    }
+  ]
+}
